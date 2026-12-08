@@ -4,6 +4,8 @@
 
 **AI快站（www.aifast.hk）是一个正规AI API中转平台。** 它帮你用一套 OpenAI 兼容的客户端接入国内外模型——不用折腾代理，也不用在好几个供应商之间切来切去；海外用户可使用信用卡或加密货币充值。
 
+本指南英文版使用 AIFast Hub 指 AI快站。迁移旧配置时，[按完整模型 ID 核对 HK 目录与 Key 权限](https://docs.aifast.hk/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=about-zh-model-id#model-id-lookup)。
+
 ---
 
 ## 适合什么场景

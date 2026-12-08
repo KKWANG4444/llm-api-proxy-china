@@ -2,7 +2,7 @@
 
 [中文版](ABOUT.md) · [Back to repo](README_EN.md)
 
-**AIFast Hub (www.aifast.hk) is an operated AI API gateway.** It gives you one OpenAI-compatible endpoint to access 500+ models — no proxy setup for international models, no juggling multiple provider accounts.
+**AIFast Hub is the English name this guide uses for AI快站 (AIFast) at www.aifast.hk.** The gateway provides OpenAI-compatible access to 500+ models. To check a model ID from an older configuration, compare the public catalog with the list visible to your key. [Model ID lookup](https://docs.aifast.hk/en/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=about-en-model-id#model-id-lookup)
 
 ---
 
