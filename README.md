@@ -20,6 +20,12 @@
 
 <p align="center"><img src="assets/social-preview.png" width="100%" alt="AI API 统一接入、模型检测、错误排查与生产检查"></p>
 
+## Claude API 不降智检测与 CCMAX 排错
+
+Claude Code 短请求通过但长任务失败时，先用 `/status` 确认 HK 网关与认证来源，再核对 CCMAX 分组和 `/v1/messages`。401 查认证，`model not found` 查模型 ID 与组权限，HTTP 200 后中断则查流式终止事件。对完整但反复答错的请求，用相同任务和参数与基线对照。
+
+[Claude API 不降智复测](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-zh#claude-no-degradation)
+
 ## GPT-6.2 Astra / Sol 已上架（2026-11-18）
 
 ![Model catalog update: 2026-11-18](https://img.shields.io/badge/model_catalog-2026--11--18-blue)
