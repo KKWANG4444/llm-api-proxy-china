@@ -30,7 +30,7 @@ AIFast has added `gpt-6.2-astra` and `gpt-6.2-sol`. The [launch announcement](ht
 
 ## Gemini 4 Hydrogen / Carbon setup update (2026-11-17)
 
-HK [announcements](https://www.aifast.hk/api/announcements) list `gemini-4-hydrogen` (November 13) and `gemini-4-carbon` (November 11). The [public catalog](https://www.aifast.hk/api/pricing), checked on 2026-11-17, marks both as `available=true` with `gemini` and `openai` endpoint types. OpenAI-compatible Base URL: `https://www.aifast.hk/v1`.
+HK [announcements](https://www.aifast.hk/api/announcements) list `gemini-4-hydrogen` (November 13) and `gemini-4-carbon` (November 11). The [public catalog](https://www.aifast.hk/api/pricing), checked on 2026-12-09, also lists `gemini-4-neon`; Hydrogen, Carbon and Neon are marked `available=true` with `gemini` and `openai` endpoint types. Hydrogen and Neon currently list `Aistudio-Gemini-3`, `Aistudio-Gemini-4`, `Anti-Gemini-2`, `Discounted-Gemini-2` and `Vertex-Gemini-3`; Carbon lists `Anti-Gemini-2` and `Discounted-Gemini-2`. OpenAI-compatible Base URL: `https://www.aifast.hk/v1`.
 
 For model not found or 403, inspect the same key's model list, group and final path; catalog availability does not grant access to every account. No paid inference was run; catalog records do not prove generation, SSE, tool-call support or underlying model identity.
 
@@ -38,23 +38,25 @@ For model not found or 403, inspect the same key's model list, group and final p
 
 ## Gemini 4 Carbon API launch (2026-11-11)
 
-AIFast has listed `gemini-4-carbon`. The [HK public catalog](https://www.aifast.hk/api/pricing) marks it `available=true` and lists `gemini` and `openai` endpoint types. Use `https://www.aifast.hk/v1` for OpenAI-compatible clients. A catalog entry does not prove key access, successful generation, SSE or tool-call support.
+AIFast has listed `gemini-4-carbon`. The [HK public catalog](https://www.aifast.hk/api/pricing), rechecked on 2026-12-09, marks it `available=true`, lists `gemini` and `openai` endpoint types, and currently shows `Anti-Gemini-2` and `Discounted-Gemini-2` groups. Use `https://www.aifast.hk/v1` for OpenAI-compatible clients. A catalog entry does not prove key access, successful generation, SSE or tool-call support.
 
 [Carbon request and troubleshooting guide (Chinese)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-carbon-guide.md) · [Launch announcement](https://www.aifast.hk/api/announcements). Check the exact model ID and key group before a short text request; validate agent features separately.
 
 [Current pricing](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=llm-readme-en-carbon-pricing) · [Register](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=llm-readme-en-carbon-register) · [Check an endpoint](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=gemini-4-carbon&utm_content=llm-readme-en-carbon-check)
 
-[![Gemini 4 Argon catalog check](https://img.shields.io/badge/Gemini_4_Argon-2026--11--19-blue)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md)
+[![Gemini 4 Argon catalog check](https://img.shields.io/badge/Gemini_4_Argon-2026--12--09-blue)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md)
 
 ## Claude Fable 5.2: catalog entry versus account access
 
-Checked 2026-11-10: the HK catalog lists `claude-fable-5-2` with `anthropic` and `openai` endpoint types and `Claude-Code-1/2/3` groups. For `model not found`, verify the exact ID and key group. For Claude Code 404 errors, verify the final `/v1/messages` route without a duplicate `/v1`.
+Initial catalog check: [2026-11-10 historical record](https://kkwang4444.github.io/api-status/data/claude-fable-5-2.json).
+
+Checked against the HK public catalog on 2026-12-09, `claude-fable-5-2` is marked `available=true` with `anthropic` and `openai` endpoints. Current groups include `Claude-Code-3`, two CCMAX-only groups and AWS-related groups; `Claude-Code-1/2` are not current group names. Verify exact group access in the console. For `model not found`, verify the exact ID and key group. For Claude Code 404 errors, verify the final `/v1/messages` route without a duplicate `/v1`.
 
 [English setup and verification](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=fable-5-2&utm_content=llm-readme-en). Catalog availability does not prove account access, successful generation or full client compatibility.
 
 ## Gemini 4 Argon API update (2026-10-15)
 
-First published 2026-10-15. Catalog last checked 2026-11-19: the HK public directory lists `gemini-4-argon` with `gemini` and `openai` endpoint types. For OpenAI-compatible clients, use `https://www.aifast.hk/v1`. Listing does not establish access for your key, measured uptime, or tested streaming or tool support.
+First published 2026-10-15. The HK public catalog was rechecked on 2026-12-09: `gemini-4-argon` is marked `available=true` with `gemini` and `openai` endpoint types and the `Discounted-Gemini-2` group. For OpenAI-compatible clients, use `https://www.aifast.hk/v1`. Listing does not establish access for your key, measured uptime, or tested streaming or tool support.
 
 [Integration guide and context limits](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md) · [Current catalog](https://www.aifast.hk/api/pricing) · [Check your endpoint](https://docs.aifast.hk/en/model-check/)
 
@@ -163,6 +165,8 @@ Use the [Codex custom provider setup](https://docs.aifast.hk/en/tools/codex/?utm
 Verify that `Authorization: Bearer ***` reaches the intended host, the key is active, and no application setting still injects an OpenAI key over the third-party key. Never paste an unmasked key into an issue, screenshot or shared report.
 
 ### 404 or model not found
+
+For Qwen, GLM, Kimi or Doubao, compare the ID in your request with the dated HK examples: `qwen4-max`, `glm-5.4`, `kimi-k3`, or `doubao-seed-2-1-pro-260915`. Check the [endpoint types and groups](https://kkwang4444.github.io/api-status/data/model-catalog-2026-12-09.json) before treating a 404 as an unavailable model.
 
 Separate an invalid route from an invalid model. Check the final URL, endpoint family and exact model ID shown in the current console. Display names, aliases and API IDs are not interchangeable. The dedicated [model-not-found guide](https://docs.aifast.hk/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-error-model-not-found-en) covers the shortest isolation path.
 
