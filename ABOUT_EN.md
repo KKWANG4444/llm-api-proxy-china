@@ -46,22 +46,27 @@ It checks:
 
 ## Quick start
 
+Choose the URL for the protocol your client sends. The OpenAI SDK example below uses Chat Completions. Set `AIFAST_API_KEY` locally and set `AIFAST_MODEL` to an exact ID accessible to that key and compatible with this endpoint. Running the example sends one potentially billable request.
+
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://www.aifast.hk/v1",
-    api_key="your API key",
+    api_key=os.environ["AIFAST_API_KEY"],
+    timeout=30.0,
+    max_retries=0,
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5",
+    model=os.environ["AIFAST_MODEL"],
     messages=[{"role": "user", "content": "Hello"}],
 )
 print(response.choices[0].message.content)
 ```
 
-Compatible with Cursor, Dify, Claude Code, Open WebUI, Chatbox, LobeChat, Cherry Studio, and all OpenAI-compatible clients.
+For clients such as Cursor, Dify, Open WebUI, Chatbox, LobeChat and Cherry Studio in OpenAI-compatible mode, check the base URL and the endpoints supported by the chosen model. **Claude Code uses Anthropic Messages**: set `ANTHROPIC_BASE_URL=https://www.aifast.hk` without `/v1`. The resulting request path should be `/v1/messages`. If it is `/v1/v1/messages`, fix the URL before switching models. [Claude Code setup and credential checks](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=about-en-claude-code)
 
 ---
 
