@@ -49,22 +49,27 @@
 
 ## 快速接入
 
+先看客户端发哪种请求。下面是 OpenAI SDK 的 Chat Completions 示例：在本地设置 `AIFAST_API_KEY` 和 `AIFAST_MODEL`，后者填写当前 Key 可用且支持这个接口的完整模型 ID。运行示例会发送一次可能计费的请求。
+
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://www.aifast.hk/v1",
-    api_key="你的API Key",
+    api_key=os.environ["AIFAST_API_KEY"],
+    timeout=30.0,
+    max_retries=0,
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5",
+    model=os.environ["AIFAST_MODEL"],
     messages=[{"role": "user", "content": "你好"}],
 )
 print(response.choices[0].message.content)
 ```
 
-支持 Cursor、Dify、Claude Code、Open WebUI、Chatbox、LobeChat、Cherry Studio 等所有 OpenAI-compatible 客户端。
+Cursor、Dify、Open WebUI、Chatbox、LobeChat、Cherry Studio 等工具若选择 OpenAI 兼容模式，先按该模式核对 Base URL 和模型支持的接口。**Claude Code 使用 Anthropic Messages**：设置 `ANTHROPIC_BASE_URL=https://www.aifast.hk`，不带 `/v1`，最终请求路径应为 `/v1/messages`。若看到 `/v1/v1/messages`，先改地址，不必先换模型。[Claude Code 配置与认证核对](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=about-zh-claude-code)
 
 ---
 
