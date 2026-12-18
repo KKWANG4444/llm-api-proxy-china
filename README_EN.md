@@ -12,6 +12,8 @@ This is a troubleshooting and acceptance guide. For first-time setup, use the [O
 
 > **Already have an endpoint:** for a known `401`, `404`, `429`, `5xx` or client error, start with the matching symptom below; a full diagnostic run is not required. To check protocol and model behavior, use a public HTTPS Base URL, temporary limited key and model ID to [run the browser-based model quality check](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-hero-model-check-en), then [interpret each report section](https://docs.aifast.hk/en/guides/model-check-report-guide/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-hero-report-guide-en). No diagnostic program download is required; real probe requests may incur API charges.
 
+**Only 4 passes in 10 attempts?** In this example, three requests hit rate limits and two streams ended early. Four of five complete answers passed (80%), but only four of ten attempts passed (40%). Check delivery before blaming model quality. [Compare two runs locally without a key](https://docs.aifast.hk/en/model-check/?utm_campaign=model-check&utm_content=llm-rates-en#pass-rates).
+
 ## Troubleshoot Claude API quality and CCMAX access
 
 If short Claude Code requests pass but long tasks fail, check the HK gateway and authentication source in `/status`. Verify your CCMAX group, model ID, and final `/v1/messages` path. For HTTP 200 responses that cut off, inspect the stream termination event. Compare complete answers against a saved baseline with the same tasks and parameters.

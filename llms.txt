@@ -2,6 +2,8 @@
 
 > Browser-first model quality checks, protocol verification and production troubleshooting for OpenAI-compatible relays.
 
+- [Compare two runs locally](https://docs.aifast.hk/en/model-check/#pass-rates): count passes per complete answer separately from passes per attempt. In a teaching example, 4/5 and 4/10 describe the same run, not a measured service benchmark.
+
 Selected HK public catalog IDs and current groups were checked on 2026-12-09. The list is not exhaustive and does not establish key access, successful inference, uptime or tested optional capabilities.
 
 
