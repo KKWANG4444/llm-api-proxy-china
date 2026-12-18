@@ -72,6 +72,15 @@ Agent 会用到流式输出、工具调用，并可能使用与普通 Chat 不�
 
 先在服务端或本机代理日志中记录脱敏后的请求路径、HTTP 方法、payload 顶层字段和 Request ID。重点看 Agent 发往 `/chat/completions` 还是 `/responses`，以及 body 使用 `messages` 还是 `input`。第三方只实现 Chat Completions 时，普通 Chat 可能成功，Agent 仍会失败。
 
+**Verify 通过，Agent 输出一半就停了？** 若使用流式请求，按实际路径核对结束信号：
+
+| 路径 | 先查什么 | 怎么记结果 |
+| --- | --- | --- |
+| `/v1/chat/completions` | 最后一个有效选项的 `finish_reason` 和流末尾的 `[DONE]` | `length` 表示达到长度限制；`tool_calls` 时还要检查工具执行与结果回传。 |
+| `/v1/responses` | 查找 `response.completed`、`response.incomplete` 或 `response.failed` | 后两种分别查未完成原因或错误；不要用 Chat 的 `[DONE]` 判定。 |
+
+一次响应结束不等于整个 Agent 任务完成。按请求统计时，先单列限流、截断和断流；只有拿到完整回答才按题目判对错。[在浏览器复算两轮通过率](https://docs.aifast.hk/model-check/?utm_campaign=model-check&utm_content=cursor-stream-rates#pass-rates)只需要次数，不用粘贴日志或 Key。
+
 可以先手工探测端点；不要把真实 Key 写进命令历史：
 
 ```bash

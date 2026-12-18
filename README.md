@@ -16,6 +16,8 @@
 
 > **Cursor 配置与排错：** [自定义 API 配置](cursor-custom-api-setup.md) · [找不到 Base URL](cursor-custom-api-setup.md#找不到-override-openai-base-url) · [API Key Valid 但聊天失败](cursor-custom-api-setup.md#api-key-valid但聊天失败) · [Cursor2API 配置与迁移](https://docs.aifast.hk/tools/cursor2api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-hero-cursor2api)
 
+**10 次请求只有 4 次合格，是模型降智还是断流？** 教学例：3 次限流、2 次断流，剩下 5 次里答对 4 次。完整回答通过率是 `4/5 = 80%`，全部请求合格率是 `4/10 = 40%`。先排查没答完的 5 次，再比较答错的题。[用自己的计数复算两轮结果](https://docs.aifast.hk/model-check/?utm_campaign=model-check&utm_content=llm-rates#pass-rates)，无需 Key。
+
 这是面向在中国及跨境网络环境中使用 LLM API proxy、OpenAI-compatible API 和 AI API 中转站的模型质量检测与生产排错指南。适用于 OpenAI API 中转、Claude API 中转、Gemini API 中转，重点检查模型声明、Token 字段、SSE、工具调用、Base URL 与路由异常，而不是重复另一份通用接入教程。
 
 <p align="center"><img src="assets/social-preview.png" width="100%" alt="AI API 统一接入、模型检测、错误排查与生产检查"></p>
