@@ -16,6 +16,8 @@ This is a troubleshooting and acceptance guide. For first-time setup, use the [O
 
 ## Troubleshoot Claude API quality and CCMAX access
 
+Getting `model not found` for Claude Opus 5.6 or Sonnet 5.6? Check `/v1/models` for `claude-opus-5-6` and `claude-sonnet-5-6` using the same HK key. If only older IDs appear, verify CCMAX group access. If the IDs appear but Claude Code fails, inspect the `/v1/messages` path and tool result handoff. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-en#claude-5-6)
+
 If short Claude Code requests pass but long tasks fail, check the HK gateway and authentication source in `/status`. Verify your CCMAX group, model ID, and final `/v1/messages` path. For HTTP 200 responses that cut off, inspect the stream termination event. Compare complete answers against a saved baseline with the same tasks and parameters.
 
 [Claude API quality regression checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-en#claude-no-degradation)

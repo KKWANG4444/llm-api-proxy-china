@@ -24,6 +24,8 @@
 
 ## Claude API 不降智检测与 CCMAX 排错
 
+Claude Opus 5.6 或 Sonnet 5.6 报 `model not found`？先核对 `claude-opus-5-6`、`claude-sonnet-5-6` 是否在当前 HK Key 的 `/v1/models` 中。若只有旧 ID，先查 CCMAX 分组；若能列出但 Claude Code 失败，分别核查 `/v1/messages` 路径和工具回传。 [Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-zh#claude-5-6)
+
 Claude Code 短请求通过但长任务失败时，先用 `/status` 确认 HK 网关与认证来源，再核对 CCMAX 分组和 `/v1/messages`。401 查认证，`model not found` 查模型 ID 与组权限，HTTP 200 后中断则查流式终止事件。对完整但反复答错的请求，用相同任务和参数与基线对照。
 
 [Claude API 不降智复测](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-zh#claude-no-degradation)
