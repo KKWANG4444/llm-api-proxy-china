@@ -2,7 +2,7 @@
 
 [← 返回主页](README.md)
 
-> **先判断问题在哪一层：** [运行网页模型质量检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-hero-model-check)检查鉴权、模型声明、Token、SSE 和工具调用；需要核对 Cursor 新旧版本入口、Verify 按钮和功能边界时，继续阅读[新版 Cursor 配置教程](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-hero-docs)。无需下载检测程序。
+> **先判断问题在哪一层：** [运行网页模型质量检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-hero-model-check)检查鉴权、模型声明、Token、SSE 和工具调用；怀疑回答质量波动或断流先看[模型降智复测清单](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-hero-degradation)；需要核对 Cursor 新旧版本入口、Verify 按钮和功能边界时，继续阅读[新版 Cursor 配置教程](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-hero-docs)。若使用 Claude Code 接入，请直接查看[Claude Code 接入与 /status 排查](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-hero-claude-code)。无需下载检测程序。
 
 > **先区分两条链路：** Cursor 官方自定义 API Key 是 Cursor 当前版本提供的 BYOK 能力；Cursor2API 是社区协议转换项目，两者不是同一功能。如果你使用的是 Cursor2API，请先看 [Cursor2API 配置、401、截断与迁移指南](https://docs.aifast.hk/tools/cursor2api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=cursor-setup-cursor2api)。
 
@@ -47,7 +47,7 @@ Cursor → Settings → Models → API Keys → OpenAI / Anthropic
 |:---|:---|
 | API Key | 控制台创建的 Key |
 | Override Base URL | `https://www.aifast.hk/v1` |
-| Model | 从控制台当前模型目录复制的精确模型 ID，不要填写展示名或自行猜测别名 |
+| Model | 从控制台当前模型目录复制的精确模型 ID（如 `claude-sonnet-5-6`、`claude-opus-5-6`、`gpt-6.2-astra` 等，先用同一把 Key 查 `/v1/models` 确认分组权限），不要填写展示名或自行猜测别名 |
 
 填写后按当前版本的 Save 或 Verify 操作保存、验证，再发起一条短请求。如果失败，保留完整错误信息，不把按钮名称或旧版界面当成固定步骤。
 
@@ -168,8 +168,8 @@ Cursor 的零数据保留政策不自动适用于自带 Key 的请求，私有�
 ## 参考
 
 - [Cursor API Key 官方文档](https://cursor.com/help/models-and-usage/api-keys)（2026-10-02 核对：提供商范围、设置入口、请求链路与计费边界）
-- [网页模型质量检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-reference-model-check)
-- [Cursor 自定义 API 配置与功能边界](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-docs)
+- [网页模型质量检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-reference-model-check) · [模型降智检测与双题对照](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=cursor-setup-reference-degradation)
+- [Cursor 自定义 API 配置与功能边界](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-docs) · [Claude Code 网关配置与排查](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-claude-code)
 - [Base URL 与 `/v1/v1` 检查](https://docs.aifast.hk/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=cursor-setup-reference-base-url)
-- [AI快站模型与价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-pricing)
+- [AI快站模型与价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-pricing) · [注册创建限额测试 Key](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=cursor-setup-reference-register)
 - [AI快站完整接入指南](https://github.com/KKWANG4444/ai-api-proxy-china-guide)

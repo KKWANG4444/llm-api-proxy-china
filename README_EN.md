@@ -3,8 +3,9 @@
 Start from the evidence: [no-call report examples](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-sample-report-en#sample-report) distinguish authentication rejection, incomplete SSE and matching model labels. The [401 guide](https://docs.aifast.hk/en/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-error-evidence-en) includes a credential-free record template; the [Claude Code guide](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-client-evidence-en) checks versions, credential sources and request paths. Examples are synthetic, send no model requests, and do not endorse service performance.
 
 [![中文](https://img.shields.io/badge/中文-README-red)](README.md)
-[![Model check](https://img.shields.io/badge/Browser-model_quality_check-22c55e)](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-badge-model-check-en)
-[![Codex checks](https://img.shields.io/badge/Codex-gateway_checklist-2563eb)](https://docs.aifast.hk/en/troubleshooting/codex-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-badge-codex-check-en)
+[![Model check](https://img.shields.io/badge/Model-check-22c55e)](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-badge-model-check-en)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-triage-7c3aed)](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-claude-code-en)
+[![Codex checks](https://img.shields.io/badge/Codex-checklist-2563eb)](https://docs.aifast.hk/en/troubleshooting/codex-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-badge-codex-check-en)
 
 Use this repository when an LLM API proxy in China or an OpenAI-compatible API gateway returns confusing results: HTTP 200 with the wrong schema, unstable streaming, missing tool calls, unexplained token fields, model-routing concerns, or intermittent 401, 404, 429 and 5xx responses.
 
@@ -14,13 +15,27 @@ This is a troubleshooting and acceptance guide. For first-time setup, use the [O
 
 **Only 4 passes in 10 attempts?** In this example, three requests hit rate limits and two streams ended early. Four of five complete answers passed (80%), but only four of ten attempts passed (40%). Check delivery before blaming model quality. [Compare two runs locally without a key](https://docs.aifast.hk/en/model-check/?utm_campaign=model-check&utm_content=llm-rates-en#pass-rates).
 
+## Start from the symptom
+
+| Symptom | Start here |
+|:---|:---|
+| Suspected model degradation, wrapping, or missing protocol behavior | [Online model check](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-model-check-en) · [Repeatable degradation tests and interpretation](https://docs.aifast.hk/en/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-degradation-en) |
+| Claude Code ignores variables, returns 401, calls `/v1/v1/messages`, or returns `model not found` on Claude 5.6 | [Complete setup, credential differences and /status checks](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-claude-safe-config-en) · [Claude Code gateway checklist](https://docs.aifast.hk/en/troubleshooting/claude-code-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-claude-checklist-en) |
+| Cursor has no Base URL field, says API Key Valid but chat fails, or Agent stalls | [Cursor provider limits and request checks](https://docs.aifast.hk/en/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-cursor-en) · [Cursor2API migration](https://docs.aifast.hk/en/tools/cursor2api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-cursor2api-en) |
+| `401 invalid_api_key` or authentication failure | [401 troubleshooting](https://docs.aifast.hk/en/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-401-en) |
+| `429 Too Many Requests`, quota, or concurrency issues | [429 rate-limit troubleshooting](https://docs.aifast.hk/en/troubleshooting/429-rate-limit/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-429-en) |
+| 502, interrupted SSE, timeout, or connection reset | [502 / stream disconnected](https://docs.aifast.hk/en/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-502-en) |
+| 404, `/v1/v1`, or `model not found` | [Base URL checker](https://docs.aifast.hk/en/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=llm-task-base-url-en) · [Model-not-found troubleshooting](https://docs.aifast.hk/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-model-not-found-en) |
+
 ## Troubleshoot Claude API quality and CCMAX access
 
-Getting `model not found` for Claude Opus 5.6 or Sonnet 5.6? Check `/v1/models` for `claude-opus-5-6` and `claude-sonnet-5-6` using the same HK key. If only older IDs appear, verify CCMAX group access. If the IDs appear but Claude Code fails, inspect the `/v1/messages` path and tool result handoff. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-en#claude-5-6)
+Checked against the HK public catalog on 2026-12-22: `claude-opus-5-6` was listed in both CCMAX groups plus `Claude-Code-3`, and `claude-sonnet-5-6` was listed in both CCMAX groups, both declaring `anthropic` and `openai` endpoints (groups update dynamically; verify live `/api/pricing` and `/v1/models`).
 
-If short Claude Code requests pass but long tasks fail, check the HK gateway and authentication source in `/status`. Verify your CCMAX group, model ID, and final `/v1/messages` path. For HTTP 200 responses that cut off, inspect the stream termination event. Compare complete answers against a saved baseline with the same tasks and parameters.
+Getting `model not found` for Claude Opus 5.6 or Sonnet 5.6? Check `/v1/models` for `claude-opus-5-6` and `claude-sonnet-5-6` using the same HK key. If only older IDs appear, verify CCMAX / `Claude-Code-3` group access. If the IDs appear but Claude Code fails, inspect the `/v1/messages` path and tool result handoff. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-en#claude-5-6)
 
-[Claude API quality regression checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-en#claude-no-degradation)
+If short Claude Code requests pass but long tasks fail, check the HK gateway and authentication source in `/status`. Verify your group, model ID, and final `/v1/messages` path. For HTTP 200 responses that cut off, inspect the stream termination event. Compare complete answers against a saved baseline with the same tasks and parameters.
+
+[Claude API quality regression checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-en#claude-no-degradation) · [Claude Code gateway checklist](https://docs.aifast.hk/en/troubleshooting/claude-code-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-checklist-en)
 
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
 
@@ -63,18 +78,6 @@ Checked against the HK public catalog on 2026-12-09, `claude-fable-5-2` is marke
 First published 2026-10-15. The HK public catalog was rechecked on 2026-12-09: `gemini-4-argon` is marked `available=true` with `gemini` and `openai` endpoint types and the `Discounted-Gemini-2` group. For OpenAI-compatible clients, use `https://www.aifast.hk/v1`. Listing does not establish access for your key, measured uptime, or tested streaming or tool support.
 
 [Integration guide and context limits](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md) · [Current catalog](https://www.aifast.hk/api/pricing) · [Check your endpoint](https://docs.aifast.hk/en/model-check/)
-
-## Start from the symptom
-
-| Symptom | Start here |
-|:---|:---|
-| Claude Code ignores variables, returns 401 or calls `/v1/v1/messages` | [Complete setup, credential differences and /status checks](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-claude-safe-config-en) |
-| Cursor has no Base URL field, or says API Key Valid but chat fails | [Cursor provider limits and request checks](https://docs.aifast.hk/en/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-cursor-en) |
-| `401 invalid_api_key` or authentication failure | [401 troubleshooting](https://docs.aifast.hk/en/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-401-en) |
-| `429 Too Many Requests`, quota, or concurrency issues | [429 rate-limit troubleshooting](https://docs.aifast.hk/en/troubleshooting/429-rate-limit/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-429-en) |
-| 502, interrupted SSE, timeout, or connection reset | [502 / stream disconnected](https://docs.aifast.hk/en/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-502-en) |
-| 404, `/v1/v1`, or `model not found` | [Base URL checker](https://docs.aifast.hk/en/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=llm-task-base-url-en) · [Model-not-found troubleshooting](https://docs.aifast.hk/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-model-not-found-en) |
-| Suspected model degradation, wrapping, or missing protocol behavior | [Online model check](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-model-check-en) · [Repeatable degradation tests and interpretation](https://docs.aifast.hk/en/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-degradation-en) |
 
 ## Choose the failure you actually have
 

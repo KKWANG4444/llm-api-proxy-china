@@ -5,10 +5,11 @@
 先按证据分流：[免调用报告示例](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-sample-report#sample-report)区分401无输出、SSE不完整和模型名称一致；[401错误原文分流](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-error-evidence)附无密钥记录模板；[Claude Code配置与断流排查](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-client-evidence)核对版本、认证来源与实际路径。示例为人工构造，浏览不会调用模型，不是服务性能背书。
 
 [![English](https://img.shields.io/badge/English-README_EN-blue)](README_EN.md)
-[![模型选择](https://img.shields.io/badge/模型-选择与成本-FF6B35)](https://docs.aifast.hk/models/model-selection/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-model-selection)
-[![网站介绍](https://img.shields.io/badge/网站-AI快站介绍-blueviolet)](ABOUT.md)
-[![接入参考](https://img.shields.io/badge/接入-OpenAI_compatible-blue)](https://docs.aifast.hk/guides/openai-compatible-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-openai-compatible)
-[![Codex](https://img.shields.io/badge/Codex-配置与排错-22c55e)](https://docs.aifast.hk/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-codex)
+[![模型检测](https://img.shields.io/badge/在线-模型检测-22c55e)](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-badge-model-check)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-排错-7c3aed)](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-claude-code)
+[![Cursor](https://img.shields.io/badge/Cursor-排错-0ea5e9)](cursor-custom-api-setup.md)
+[![Codex](https://img.shields.io/badge/Codex-排错-16a34a)](https://docs.aifast.hk/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-codex)
+[![网站介绍](https://img.shields.io/badge/关于-AI快站-blueviolet)](ABOUT.md)
 
 > **已有接口、需要排错：** 已有 `401`、`404`、`429`、`5xx` 或客户端报错时，先按下表定位，不必先跑完整检测。需要检查协议与模型行为时，准备公开 HTTPS Base URL、临时限额 Key 和模型 ID，[在线检测现有接口](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-hero-model-check)，再[读懂分项报告](https://docs.aifast.hk/guides/model-check-report-guide/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-hero-report-guide)。无需下载程序；真实探测可能产生调用费用。
 >
@@ -22,13 +23,45 @@
 
 <p align="center"><img src="assets/social-preview.png" width="100%" alt="AI API 统一接入、模型检测、错误排查与生产检查"></p>
 
-## Claude API 不降智检测与 CCMAX 排错
+## 按故障现象进入排错页
 
-Claude Opus 5.6 或 Sonnet 5.6 报 `model not found`？先核对 `claude-opus-5-6`、`claude-sonnet-5-6` 是否在当前 HK Key 的 `/v1/models` 中。若只有旧 ID，先查 CCMAX 分组；若能列出但 Claude Code 失败，分别核查 `/v1/messages` 路径和工具回传。 [Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-zh#claude-5-6)
+| 场景 / 故障现象 | 优先排查与直达入口 |
+|:---|:---|
+| 怀疑模型降智、套壳、SSE 截断或工具调用缺失 | [在线模型质量检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-model-check) · [模型降智复测与判读清单](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-degradation) |
+| Claude Code 变量不生效、401、`/v1/v1/messages` 或 Opus/Sonnet 5.6 报 `model not found` | [Claude Code 完整配置与 /status 核验](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-claude-safe-config) · [Claude Code 网关验收清单](https://docs.aifast.hk/troubleshooting/claude-code-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-claude-checklist) |
+| Cursor 找不到 Base URL、API Key Valid 但聊天失败，或 Agent 卡住 | [仓库内 Cursor 排错流程](cursor-custom-api-setup.md) · [HK Docs Cursor 教程](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-troubleshooting-cursor) · [Cursor2API 迁移](https://docs.aifast.hk/tools/cursor2api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-cursor2api) |
+| `401 invalid_api_key` 或鉴权失败 | [401 排错指南](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-401) |
+| `429 Too Many Requests`、额度或并发问题 | [429 限流排错指南](https://docs.aifast.hk/troubleshooting/429-rate-limit/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-429) |
+| 502、SSE 中断、超时或连接重置 | [502 / stream disconnected](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-502) |
+| 404、`/v1/v1` 或 `model not found` | [Base URL 检查器](https://docs.aifast.hk/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=llm-task-base-url) · [模型不存在排错](https://docs.aifast.hk/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-model-not-found) |
 
-Claude Code 短请求通过但长任务失败时，先用 `/status` 确认 HK 网关与认证来源，再核对 CCMAX 分组和 `/v1/messages`。401 查认证，`model not found` 查模型 ID 与组权限，HTTP 200 后中断则查流式终止事件。对完整但反复答错的请求，用相同任务和参数与基线对照。
+分享错误或检测报告前，删除 API Key、认证头、Cookie 和私有提示词；保留发生时间、模型 ID、客户端版本与脱敏错误正文。
 
-[Claude API 不降智复测](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-zh#claude-no-degradation)
+## Claude API 不降智检测与 Claude Code / CCMAX 排错
+
+2026-12-22 核对 HK 公开目录：`claude-opus-5-6` 列在两个 CCMAX 分组与 `Claude-Code-3` 分组，`claude-sonnet-5-6` 列在两个 CCMAX 分组，均声明 `anthropic` 与 `openai` 端点（分组动态更新，以实时目录与当前 Key 的 `/v1/models` 为准）。
+
+Claude Opus 5.6 或 Sonnet 5.6 报 `model not found`？先用当前 HK Key 查 `/v1/models` 是否包含 `claude-opus-5-6`、`claude-sonnet-5-6`。若只有旧 ID，先查分组权限；若能列出但 Claude Code 失败，按下面三项逐层核对：
+
+| Claude Code 常见现象 | 核对命令或字段 | 对应原因与处理 |
+|:---|:---|:---|
+| 报 401 或一直走官方账号 | 在 Claude Code 内执行 `/status` | 核对实际认证来源与环境变量优先级，不覆盖原有登录 |
+| 报 404 或 `/v1/v1/messages` | 检查 `ANTHROPIC_BASE_URL` | HK 网关填 `https://www.aifast.hk`（末尾不要 `/v1`），最终请求为 `/v1/messages` |
+| 短请求通过、长任务或工具调用断流 | 记录最后 SSE 事件与 `finish_reason` | 区分流式中断与模型答错，再用固定题集与基线对比 |
+
+Claude Code 的 HK 示例使用 `https://www.aifast.hk`，最终请求应为 `/v1/messages`，不是把 OpenAI SDK 的 `/v1` 配置直接复制过去。认证变量存在不等于鉴权成功；先核对 `/status`、配置覆盖关系和实际短任务，不删除原有登录或关闭安全确认。
+
+[Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-diagnose-zh#claude-5-6) · [Claude API 不降智复测](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-zh#claude-no-degradation) · [Claude Code 网关验收清单](https://docs.aifast.hk/troubleshooting/claude-code-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-claude-checklist)
+
+## AI API 中转站模型质量检测
+
+担心模型降智、套壳，或者流式输出和工具调用不兼容，可以直接使用网页检测，无需下载安装：
+
+**[进入大模型 API 中转站检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-api-proxy-china)** · [模型降智检测与双题对照法](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-section-degradation) · [检测报告判读方法](https://docs.aifast.hk/guides/model-check-report-guide/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-section-report-guide)
+
+公开检测网站并不属于同一类：Artificial Analysis、LMArena、OpenCompass 主要用于查看公开榜单、模型能力或供应商数据；AI快站模型质量检测允许你输入自己的公开 HTTPS OpenAI-compatible Base URL、临时 API Key 和模型 ID，检查当前端点的协议与行为。前者适合行业比较，后者适合接入前验收和异常排查。
+
+检测会检查模型声明、Token 字段、随机动态题、SSE 流式输出和工具调用。报告用于发现协议缺失、路由差异或能力异常；一次黑盒检测不能单独证明底层模型身份。需要并排复测对照线路或备用中转时，可先[查看 AI快站 HK 实时模型与价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-check-pricing)，再[注册创建限额测试 Key](https://www.aifast.hk/register?channel=c_zfxp7cp4&utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-check-register)用同一套题集和参数实测对比。
 
 ## GPT-6.2 Astra / Sol 已上架（2026-11-18）
 
@@ -72,32 +105,6 @@ AI快站已上架 `gemini-4-carbon`。HK [公开目录](https://www.aifast.hk/ap
 
 [Fable 5.2 最小请求与错误分流](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/claude-fable-5-2-guide.md) · [HK Claude Code 配置](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=fable-5-2&utm_content=llm-readme-claude-code)。目录记录不是鉴权生成实测，不证明每个账号拥有权限。
 
-## 按故障现象进入排错页
-
-| 现象 | 先看这里 |
-|:---|:---|
-| Claude Code 变量不生效、401 或 `/v1/v1/messages` | [完整配置、认证区别与 /status 核验](https://docs.aifast.hk/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-claude-safe-config) |
-| Cursor 找不到 Base URL、API Key Valid 但聊天失败，或 Agent 卡住 | [仓库内 Cursor 排错流程](cursor-custom-api-setup.md) · [HK Docs 配置说明](https://docs.aifast.hk/tools/cursor/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-troubleshooting-cursor) |
-| `401 invalid_api_key` 或鉴权失败 | [401 排错指南](https://docs.aifast.hk/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-401) |
-| `429 Too Many Requests`、额度或并发问题 | [429 限流排错指南](https://docs.aifast.hk/troubleshooting/429-rate-limit/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-429) |
-| 502、SSE 中断、超时或连接重置 | [502 / stream disconnected](https://docs.aifast.hk/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-502) |
-| 404、`/v1/v1` 或 `model not found` | [Base URL 检查器](https://docs.aifast.hk/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=developer_acquisition&utm_content=llm-task-base-url) · [模型不存在排错](https://docs.aifast.hk/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-task-model-not-found) |
-| 怀疑模型降智、套壳或协议能力缺失 | [在线模型检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-model-check) · [模型降智复测与判读清单](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-task-degradation) |
-
-分享错误或检测报告前，删除 API Key、认证头、Cookie 和私有提示词；保留发生时间、模型 ID、客户端版本与脱敏错误正文。
-
-Claude Code 的 HK 示例使用 `https://www.aifast.hk`，最终请求应为 `/v1/messages`，不是把 OpenAI SDK 的 `/v1` 配置直接复制过去。认证变量存在不等于鉴权成功；先核对 `/status`、配置覆盖关系和实际短任务，不删除原有登录或关闭安全确认。
-
-## AI API 中转站模型质量检测
-
-担心模型降智、套壳，或者流式输出和工具调用不兼容，可以直接使用网页检测，无需下载安装：
-
-**[进入大模型 API 中转站检测](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-api-proxy-china)**
-
-公开检测网站并不属于同一类：Artificial Analysis、LMArena、OpenCompass 主要用于查看公开榜单、模型能力或供应商数据；AI快站模型质量检测允许你输入自己的公开 HTTPS OpenAI-compatible Base URL、临时 API Key 和模型 ID，检查当前端点的协议与行为。前者适合行业比较，后者适合接入前验收和异常排查。
-
-检测会检查模型声明、Token 字段、随机动态题、SSE 流式输出和工具调用。报告用于发现协议缺失、路由差异或能力异常；一次黑盒检测不能单独证明底层模型身份。
-
 ## Codex 中转 API 配置与验收
 
 Codex 自定义模型提供商使用 Responses API。接入时需要核对用户级 `~/.codex/config.toml`、`model_provider`、`base_url`、`env_key`、模型 ID 和 `wire_api = "responses"`；普通 Chat Completions 请求成功，不能证明 Codex 的流式事件、工具调用、文件回写、上下文压缩和会话恢复都可用。
@@ -126,7 +133,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "解释 API 幂等性。"}],
 )
 
@@ -137,12 +144,12 @@ print(response.choices[0].message.content)
 
 ## 当前目录中的模型 ID 示例
 
-以下是 2026-12-09 从 HK [公开模型目录](https://www.aifast.hk/api/pricing)核对的部分 `available=true` 模型 ID；目录记录不代表账号权限或接口实测：
+以下是 2026-12-09 从 HK [公开模型目录](https://www.aifast.hk/api/pricing)核对（并在 2026-12-22 补核 Claude 5.6）的部分 `available=true` 模型 ID；目录记录不代表账号权限或接口实测：
 
 | 供应商 | 模型 ID 示例 |
 |:---|:---|
 | OpenAI | `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-5.6-terra` |
-| Anthropic | `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-fable-5-2` |
+| Anthropic | `claude-opus-5-6`、`claude-sonnet-5-6`、`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-fable-5-2` |
 | xAI | `grok-4.7`、`grok-4.6`、`grok-4.5`、`grok-4.3` |
 | DeepSeek | `deepseek-v4.1-flash`、`deepseek-v4-pro`、`deepseek-v4-flash-0731`、`deepseek-v4-pro-0813` |
 | 通义千问 / 智谱 GLM | `qwen4-max`、`glm-5.4` |
