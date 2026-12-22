@@ -4,6 +4,10 @@
 
 [Model test pass rates](https://docs.aifast.hk/en/model-check/#pass-rates): classify each attempt once as passed, wrong or incomplete. In a synthetic example, three rate limits and two interrupted streams leave five complete answers in ten attempts. Four passes mean 80% of complete answers and 40% of attempts. With no complete answers the first rate is undefined. The calculator needs only counts, not API credentials.
 
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+
+Getting `model not found` for Claude Opus 5.6 or Sonnet 5.6? Check `/v1/models` for `claude-opus-5-6` and `claude-sonnet-5-6` using the same HK key. If only older IDs appear, verify CCMAX group access. If the IDs appear but Claude Code fails, inspect the `/v1/messages` path and tool result handoff. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/#claude-5-6)
+
 ## GPT-6.2 Astra / Sol launch (2026-11-18)
 
 AIFast has added `gpt-6.2-astra` and `gpt-6.2-sol`. The [launch announcement](https://www.aifast.hk/api/announcements) and [public catalog](https://www.aifast.hk/api/pricing) agree: both are marked `available=true` with `openai` and `openai-response` endpoint types. Base URL: `https://www.aifast.hk/v1`.
