@@ -4,7 +4,6 @@ Start from the evidence: [no-call report examples](https://docs.aifast.hk/en/mod
 
 [![中文](https://img.shields.io/badge/中文-README-red)](README.md)
 [![Model check](https://img.shields.io/badge/Model-check-22c55e)](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=model-check&utm_content=llm-badge-model-check-en)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-triage-7c3aed)](https://docs.aifast.hk/en/tools/claude-code/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=llm-badge-claude-code-en)
 [![Codex checks](https://img.shields.io/badge/Codex-checklist-2563eb)](https://docs.aifast.hk/en/troubleshooting/codex-gateway-checklist/?utm_source=github&utm_medium=repository&utm_campaign=api-doctor&utm_content=llm-badge-codex-check-en)
 
 Use this repository when an LLM API proxy in China or an OpenAI-compatible API gateway returns confusing results: HTTP 200 with the wrong schema, unstable streaming, missing tool calls, unexplained token fields, model-routing concerns, or intermittent 401, 404, 429 and 5xx responses.
